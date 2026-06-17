@@ -1,0 +1,34 @@
+﻿# Auto-detect text files and normalize line endings
+* text=auto
+# Python files — always LF
+*.py text eol=lf
+*.pyi text eol=lf
+# Config files — always LF
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+# Windows batch files — CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Binary files — no line ending conversion
+*.pt binary
+*.pth binary
+*.pkl binary
+*.h5 binary
+*.hdf5 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.tar.gz binary
+*.npz binary
+*.npy binary
+*.stl binary
+*.step binary

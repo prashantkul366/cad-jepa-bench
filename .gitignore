@@ -167,3 +167,50 @@ cython_debug/
 *ply
 **.sh
 *output
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+
+# Checkpoints + data — live on Drive, not in repo
+*.pt
+*.pth
+*.pkl
+*.h5
+*.hdf5
+*.tar.gz
+*.zip
+*.npz
+
+# Logs — auto-generated
+logs/
+*.log
+
+# Environment
+.env
+.venv
+env/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OCC / Windows eval artifacts
+occ_shim.py
+*.stl
+*.step
+tmp_*/
+
+# VS Code
+.vscode/
+
+# Wandb
+wandb/

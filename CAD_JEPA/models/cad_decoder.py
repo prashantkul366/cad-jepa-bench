@@ -12,11 +12,31 @@ Decoder architecture is identical in both cases.
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from cadlib.macro import (
-    SOL_IDX, EOS_IDX, EXT_IDX,
-    LINE_IDX, ARC_IDX, CIRCLE_IDX,
-    CMD_ARGS_MASK, N_ARGS, ARGS_DIM,
-)
+# from cadlib.macro import (
+#     SOL_IDX, EOS_IDX, EXT_IDX,
+#     LINE_IDX, ARC_IDX, CIRCLE_IDX,
+#     CMD_ARGS_MASK, N_ARGS, ARGS_DIM,
+# )
+
+SOL_IDX    = 4
+EOS_IDX    = 3
+EXT_IDX    = 5
+LINE_IDX   = 0
+ARC_IDX    = 1
+CIRCLE_IDX = 2
+N_ARGS     = 16
+ARGS_DIM   = 256
+import numpy as np
+CMD_ARGS_MASK = np.array([
+    [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],  # Line
+    [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0],  # Arc
+    [1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0],  # Circle
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],  # EOS
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],  # SOL
+    [0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0],  # Ext
+], dtype=np.int32)
+
+
 
 # Grammar: valid next command tokens
 VALID_NEXT = {
